@@ -1,0 +1,8 @@
+// Dupla: quem cria a sala comanda o mundo; quem entra recebe tudo pronto.
+import { criaPonte } from './ponte.js';
+const LET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+export function criaRede({ aoLigar, aoCair, aoReceber, diz }) { let con = null; const R = { on: false, host: true, codigo: '', get conv() { return R.on && !R.host; } };
+  R.pode = () => !/claude/.test(location.hostname) && !!window.crypto?.subtle; R.env = (m, rapido) => { if (con?.open) try { con.send(m, rapido); } catch { } };
+  const abre = (c, host) => { R.sai(true); R.codigo = c; R.host = host; diz(host ? 'Sala criada. Passe o código para seu amigo.' : 'Procurando a sala ' + c + '…'); con = criaPonte({ codigo: c, host, aoEstado: s => { if (s === 'cheia') { R.sai(); diz('Essa sala já tem dois jogadores.'); } else if (s === 'semrede') diz('Sem internet. Tentando de novo…'); }, aoAbrir: () => { R.on = true; diz('Amigo conectado!'); aoLigar(); }, aoReceber, aoFechar: () => { if (R.on) { R.on = false; aoCair(); diz('Seu amigo saiu.'); } } }); };
+  R.cria = () => { if (!R.pode()) return diz('A dupla só funciona pelo link direto do jogo, fora do Claude.'); abre(Array.from(crypto.getRandomValues(new Uint8Array(5)), v => LET[v % LET.length]).join(''), true); }; R.entra = c => { c = (c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length !== 5) return diz('O código tem 5 letras ou números.'); if (!R.pode()) return diz('A dupla só funciona pelo link direto do jogo, fora do Claude.'); abre(c, false); };
+  R.sai = quieto => { if (con) { con.fecha(); con = null; } if (R.on) { R.on = false; aoCair(); } R.host = true; R.codigo = ''; if (!quieto) diz(''); }; return R; }

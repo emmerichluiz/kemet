@@ -1,0 +1,10 @@
+KEMET: O SELO DO FARAÓ — créditos
+
+Pessoas e animais: Microsoft Rocketbox (MIT, ver rocketbox-license.txt). Roupas, joias, perucas, armas e escorpiões modelados por código para este jogo.
+Animações: Quaternius, Universal Animation Library (CC0), Microsoft Rocketbox (MIT) e golpes próprios.
+Texturas, céus, pedras e objetos: Poly Haven e ambientCG (CC0), pela coletânea npmiaman/game-forge.
+Motor 3D: three.js (MIT).
+Sons do Freesound (CC0), já usados e conferidos no Zecker: SmallQuadruped, kathol, Breviceps, TheFilmLook, minituffy, GaussTheWizard, Kodack, rockittt, micahlg, birdOfTheNorth, petebuchwald, Fission9, jmehlferber, magnuswaker. Outros sons: Kenney (CC0). Música criada por código.
+Técnicas de imagem: Zecker e guias MIT de MengTo/Skills e majidmanzarpour/threejs-game-skills.
+
+Guias de referencia para a parte grafica (MIT): michaelheina/threejs-cinematic-skill-for-agents, cbevss/claude-volumetric-effects, MengTo/Skills, majidmanzarpour/threejs-game-skills
